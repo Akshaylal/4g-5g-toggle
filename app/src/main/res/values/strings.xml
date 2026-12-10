@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">4G/5G Toggle</string>
+    <string name="tile_label">Network mode</string>
+</resources>
