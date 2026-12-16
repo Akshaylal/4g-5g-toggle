@@ -11,8 +11,8 @@ android {
         applicationId = "dev.akshay.netmodetoggle"
         minSdk = 31 // setAllowedNetworkTypesForReason exists from Android 12
         targetSdk = 35
-        versionCode = 2
-        versionName = "1.1"
+        versionCode = 3
+        versionName = "1.2"
     }
 
     // A fixed signing key lets new versions install over old ones. CI passes it in through
