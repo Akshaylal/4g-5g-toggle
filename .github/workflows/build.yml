@@ -26,8 +26,27 @@ jobs:
         with:
           name: 4g-5g-toggle-apk
           path: 4g-5g-toggle.apk
-      - name: Publish release (tags only)
-        if: startsWith(github.ref, 'refs/tags/v')
+      - name: Work out release tag
+        id: ver
+        if: github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [[ "$GITHUB_REF" == refs/tags/v* ]]; then
+            echo "tag=${GITHUB_REF_NAME}" >> "$GITHUB_OUTPUT"
+          else
+            v=$(grep -oP 'versionName = "\K[^"]+' app/build.gradle.kts)
+            if gh release view "v$v" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+              echo "Release v$v already exists, skipping"
+            else
+              echo "tag=v$v" >> "$GITHUB_OUTPUT"
+            fi
+          fi
+      - name: Publish release
+        if: steps.ver.outputs.tag != ''
         uses: softprops/action-gh-release@v2
         with:
+          tag_name: ${{ steps.ver.outputs.tag }}
+          name: ${{ steps.ver.outputs.tag }}
+          target_commitish: ${{ github.sha }}
           files: 4g-5g-toggle.apk

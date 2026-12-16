@@ -12,11 +12,8 @@
         <activity
             android:name=".MainActivity"
             android:exported="true">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-            <!-- Long-pressing the tile opens this screen -->
+            <!-- No LAUNCHER entry, so there is no app drawer icon. Open this screen by
+                 long-pressing the tile, or by tapping it while Shizuku access is missing. -->
             <intent-filter>
                 <action android:name="android.service.quicksettings.action.QS_TILE_PREFERENCES" />
             </intent-filter>

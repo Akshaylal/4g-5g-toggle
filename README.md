@@ -18,8 +18,7 @@ If Shizuku isn't running, tapping the tile opens the system mobile network page 
 
 ## Install
 
-1. Download the APK: open the **Actions** tab → latest *Build APK* run → artifact
-   `4g-5g-toggle-apk` (or the *Releases* page for tagged versions). Unzip and install it.
+1. Download `4g-5g-toggle.apk` from the latest [release](../../releases/latest) and install it.
 2. Install **Shizuku** from [Google Play](https://play.google.com/store/apps/details?id=moe.shizuku.privileged.api)
    or [GitHub](https://github.com/RikkaApps/Shizuku/releases).
 3. Start Shizuku without a PC:
@@ -28,8 +27,10 @@ If Shizuku isn't running, tapping the tile opens the system mobile network page 
    - Open Shizuku → *Start via Wireless debugging* → *Pairing*, then follow the notification
      to enter the pairing code shown in Wireless debugging. Then tap *Start*.
    - Alternative with a PC: `adb shell sh /storage/emulated/0/Android/data/moe.shizuku.privileged.api/start.sh`
-4. Open **4G/5G Toggle**, tap **Grant Shizuku access** and allow it. The screen should say *Ready ✓*.
-5. Tap **Add tile to Quick Settings** (or edit the Quick Settings panel and drag *Network mode* in).
+4. The app has no icon in the app drawer. Add the tile instead: pull down Quick Settings,
+   tap the pencil (Edit) and drag **Network mode** into your tiles.
+5. Tap the tile. While Shizuku access is missing it opens the app's setup screen: tap
+   **Grant Shizuku access** and allow it. The screen should say *Ready ✓*.
 
 After a reboot, Shizuku stops. Open Shizuku and tap *Start* again (Wireless debugging must be
 on; it needs Wi‑Fi). Recent Shizuku versions can also start automatically on boot on Android 13+.
@@ -38,7 +39,8 @@ on; it needs Wi‑Fi). Recent Shizuku versions can also start automatically on b
 
 - Tap the tile: toggles 4G ⇄ 5G on the mobile data SIM. The label shows the mode, the
   subtitle shows the SIM slot and carrier. The tile is highlighted when 5G is allowed.
-- Long‑press the tile: opens the app's status screen.
+- Long‑press the tile: opens the app's status screen (this is the only way in, since there's
+  no app drawer icon).
 - Switching your data SIM is picked up automatically next time the panel opens.
 
 "5G" means 5G is *allowed*; whether you actually get it depends on coverage and the carrier.
@@ -52,4 +54,5 @@ Requires JDK 17 and the Android SDK (platform 35).
 ```
 
 The release build is signed with the debug key so it installs directly. GitHub Actions
-builds it on every push to `main`.
+builds it on every push to `main`. When `versionName` in `app/build.gradle.kts` changes, the
+same workflow publishes a GitHub release `v<versionName>` with the APK attached.
