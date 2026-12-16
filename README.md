@@ -53,6 +53,9 @@ Requires JDK 17 and the Android SDK (platform 35).
 ./gradlew assembleRelease   # app/build/outputs/apk/release/app-release.apk
 ```
 
-The release build is signed with the debug key so it installs directly. GitHub Actions
+Releases are signed with a fixed key stored in the repo's Actions secrets
+(`SIGNING_KEYSTORE_BASE64`, `SIGNING_STORE_PASSWORD`, `SIGNING_KEY_ALIAS`,
+`SIGNING_KEY_PASSWORD`), so new versions install over old ones. Without those secrets the
+build uses a throwaway debug key and no release is published. GitHub Actions
 builds it on every push to `main`. When `versionName` in `app/build.gradle.kts` changes, the
 same workflow publishes a GitHub release `v<versionName>` with the APK attached.
